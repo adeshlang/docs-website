@@ -188,4 +188,4 @@ These come straight from
 
 ## 6. Auto-Vectorization Optimizations
 
-When compiling via `adesh build -O3` or running with `--jit`, the compiler optimization pass automatically identifies loops with contiguous arrays and transforms scalar operations into native vector instructions without requiring manual SIMD intrinsics.
+When compiling via `adesh build -O3` or running with `--njit`, the compiler optimization pass automatically identifies loops with contiguous arrays and transforms scalar operations into native vector instructions without requiring manual SIMD intrinsics.

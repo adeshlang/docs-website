@@ -127,7 +127,7 @@ decorator retry(times: int) {
 
 ### 4 — Simplified `proceed` Pattern (pipeline fusion)
 
-Multiple decorators fuse at bytecode level (`CallDecorated` opcode `15`, `pipeline_index` + `fn_index`, O(1) dispatch — `advanced/decorators.md: §4`). `proceed` is the *logical* boundary even after fusion:
+Multiple decorators fuse at IR level (`CallDecorated` opcode `15`, `pipeline_index` + `fn_index`, O(1) dispatch — `advanced/decorators.md: §4`). `proceed` is the *logical* boundary even after fusion:
 
 ```
 Caller → [Fused: auth + rate_limit + cache + timer] → Target

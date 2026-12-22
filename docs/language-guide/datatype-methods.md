@@ -85,7 +85,7 @@ The maximum allowable load factor is **87.5% (7/8)**. Exceeding this threshold t
 ## 4. Method Dispatch & Iteration Lowering
 
 ### 4.1 Monomorphic Direct Method Dispatch
-Built-in collection methods (`push`, `pop`, `len`, `get`, `contains`) are bound directly at compile time. The compiler inline-lowers these calls directly into native assembly or VM opcodes, eliminating dynamic vtable dispatch overhead:
+Built-in collection methods (`push`, `pop`, `len`, `get`, `contains`) are bound directly at compile time. The compiler inline-lowers these calls directly into native assembly or IR operations, eliminating dynamic vtable dispatch overhead:
 
 ```adesh
 let numbers = [10, 20, 30];

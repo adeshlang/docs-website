@@ -7,7 +7,7 @@ sidebar_label: "Control Flow Architecture"
 
 # Control Flow Architecture & Branching Semantics
 
-This document details the compiler lowering, bytecode opcode generation, branch prediction annotations, and control-flow graphs for conditional logic, loops, and pattern matching in Adesh.
+This document details the compiler lowering, IR instruction generation, branch prediction annotations, and control-flow graphs for conditional logic, loops, and pattern matching in Adesh.
 
 ---
 
@@ -112,7 +112,7 @@ Range iteration (`for i in 0..1000`) bypasses heap dynamic iterator allocation. 
 
 Control exits inside loops and functions are executed via dedicated jump opcodes:
 
-| Control Statement | Bytecode Opcode | Execution Semantics |
+| Control Statement | IR Operation | Execution Semantics |
 | :--- | :--- | :--- |
 | `break` | `JUMP_OUT` | Immediate exit from nearest enclosing loop block |
 | `continue` | `JUMP_LOOP_HEAD` | Skip remaining block instructions and jump to loop head condition |

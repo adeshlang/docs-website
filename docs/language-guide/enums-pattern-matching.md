@@ -167,7 +167,7 @@ In AST: `Pattern` enum in `src/parsing/ast.rs:92-98` (`Literal`, `Variable`, `Wi
 
 ### 3.2 Decision Tree & Jump Table Generation
 
-For dense variant tags without complex guards, the compiler lowers `match` into an $O(1)$ native **Jump Table** (`SWITCH_TAG` bytecode instruction):
+For dense variant tags without complex guards, the compiler lowers `match` into an $O(1)$ native **Jump Table** (`SWITCH_TAG` IR instruction):
 
 ```text
                [ Read Discriminant Tag at Offset 0x00 ]
@@ -431,7 +431,7 @@ Type Check (src/semantics/engine.rs) --> variant existence, exhaustiveness E0300
 Pattern Lowering (src/parsing/hir_passes.rs) --> jump table vs decision tree
        |
        v
-Codegen (src/backends/*) --> SWITCH_TAG bytecode / native jump table, payload extraction
+Codegen (src/backends/*) --> SWITCH_TAG IR / native jump table, payload extraction
 Interpreter --> Value::Enum / EnumCtor (src/parsing/ast.rs:1003-1005)
 ```
 

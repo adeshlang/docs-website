@@ -223,7 +223,7 @@ src/
 │   └── parallel/          # Auto-parallelization
 ├── backends/
 │   ├── interpreter_backend/
-│   ├── jit/               # baseline, adaptive, cranelift, tiered
+│   ├── jit/               # native, optimizations
 │   ├── aot/               # abi, cache, object_gen, static_linker
 │   ├── wasm_backend/ / wasm/
 │   ├── mlir/              # GPU path

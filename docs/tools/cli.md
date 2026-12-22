@@ -198,7 +198,7 @@ adesh run --test --test-name test_addition tests/math_test.adesh
 # Stop on first test failure
 adesh run --test --fail-fast tests/suite.adesh
 
-# Benchmark across backends (Interpreter vs JIT vs Native JIT)
+# Benchmark across backends (Interpreter vs Native JIT vs AOT)
 adesh run --test --backend-check tests/integration.adesh
 
 # Output machine-readable JSON for CI pipelines

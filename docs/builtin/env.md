@@ -321,7 +321,7 @@ Env.remove("MY_MODE");
 - **Runtime env precedence**: variables loaded via `Env.load`/`Env.runtimeLoad` shadow the OS environment in `Env.get`.
 - **Path integration**: directory/executable methods return `Path` objects — chain `.join()`, `.parent()`, etc., and pass them straight to `FS`.
 - **`setCurrentDirectory`** accepts a `Path` or a string and changes the process working directory.
-- **`parseArgs`** returns `{ positionals, flags }`; flag values are strings and bare flags are `true`. Note: flags consumed by the CLI itself (e.g. `--run`, `--jit`) never reach the script.
+- **`parseArgs`** returns `{ positionals, flags }`; flag values are strings and bare flags are `true`. Note: flags consumed by the CLI itself (e.g. `--run`, `--njit`) never reach the script.
 - **Aliases**: many methods have multiple names for parity with the global bare builtins (`unset`, `has`, `exists`, `environ`, `toObject`, `argv`, `argc`, …) — they are interchangeable.
 - **Separators** are platform-dependent: `";"` vs `":"`, `"\\"` vs `"/"`, `"\r\n"` vs `"\n"`.
 

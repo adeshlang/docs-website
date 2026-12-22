@@ -302,7 +302,6 @@ adesh --version
 adesh run examples/01_Basics/variable.adesh
 
 # 3. Test different backends
-adesh run examples/01_Basics/variable.adesh --jit
 adesh run examples/01_Basics/variable.adesh --njit
 
 # 4. Check GPU toolchain (if installed)

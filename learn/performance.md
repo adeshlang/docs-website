@@ -227,11 +227,10 @@ Run it two ways: `adesh run` and `adesh run --jit-native`.
 ## Summary
 
 ✅ **You learned:**
-- Interpreter → JIT → native JIT → AOT → WASM backend ladder
+- Interpreter → Native JIT → AOT → WASM backend ladder
 - `clock()` measures elapsed time
 - Naive vs DP Fibonacci: the algorithm matters more than the flag
 - Prime-counting cross-backend benchmark
-- JIT tier escalation for hot functions
 - Benchmarking rules: measure, compare, warm up, report the flag
 
 ## Next Step

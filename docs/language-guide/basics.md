@@ -44,7 +44,7 @@ Adesh source code undergoes four discrete compilation phases prior to target exe
                                                                                     v
                                                                            +------------------+
                                                                            | Backend Codegen  |
-                                                                           | (VM / JIT IR)    |
+                                                                           | (VIR/Machine IR) |
                                                                            +------------------+
 ```
 

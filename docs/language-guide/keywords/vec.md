@@ -71,7 +71,7 @@ Lane-wise: `vec4<f32>.x = [x0,x1,x2,x3]`, a single hardware instruction produces
 
 From `simd/overview.md:16` — *Two SIMD surfaces*:
 
-- **Today in the interpreter + JIT HIR interpreter** — plain arrays (`[1.0,2.0,3.0,4.0]`) support element-wise `+ - * /` with auto-vectorization (`adesh build -O3` / `--jit` pass), plus `Simd.dot(row,col)`, `Simd.mean(arr)`, `Simd.vector(arr).scale(…)`. These run everywhere.
+- **Today in the interpreter + Native JIT** — plain arrays (`[1.0,2.0,3.0,4.0]`) support element-wise `+ - * /` with auto-vectorization (`adesh build -O3` / `--njit` pass), plus `Simd.dot(row,col)`, `Simd.mean(arr)`, `Simd.vector(arr).scale(…)`. These run everywhere.
 - **IR Backend (Cranelift/LLVM)** — native `vecN<T>` types (`f32x4` etc.) lowered to AVX2/NEON/WASM `v128`. These are the target of the AOT compiler; not all `vec` forms are callable as syntax sugar in the current REPL but are fully documented here for forward-compat.
 
 Prefer the array + `Simd` surface today for production code that must run on all backends; use explicit `vecN<T>` for hand-tuned kernels when targeting native via `adesh build`.
@@ -86,7 +86,7 @@ Prefer the array + `Simd` surface today for production code that must run on all
 
 ### Auto-vectorization
 
-`adesh build -O3` / `jit` optimization scans hot loops over `[T]` with uniform `element_type` (per `ArrayElementType::from_type_name` `ast.rs:131`) and rewrites scalar iterators to `vec` batches: e.g., `alpha * x + y` over `[f64;256]` becomes `f64x4` chunks with tail scalar fallback.
+`adesh build -O3` / Native JIT optimization scans hot loops over `[T]` with uniform `element_type` (per `ArrayElementType::from_type_name` `ast.rs:131`) and rewrites scalar iterators to `vec` batches: e.g., `alpha * x + y` over `[f64;256]` becomes `f64x4` chunks with tail scalar fallback.
 
 ### Interaction with `raw`, `alloc`, `region`
 

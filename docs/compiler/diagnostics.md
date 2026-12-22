@@ -104,7 +104,7 @@ The compiler pipeline passes diagnostics through well-defined stages:
 7. Linker ─────────────► (AD0005: Corrupt object / AD0006: Relocation overflow / LNK001-LNK016)
       │
       ▼
-8. Runtime / VM ───────► (AD0007: Unhandled runtime trap / panic)
+8. Runtime ────────────► (AD0007: Unhandled runtime trap / panic)
 ```
 
 ### Cascading Error Suppression

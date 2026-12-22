@@ -164,7 +164,7 @@ Optimized Fused Pipeline:
 Caller -> [Fused Stage: Auth + RateLimit + Cache + Timer] -> Target Function
 ```
 
-4. **Bytecode Generation**: Emits a specialized `CallDecorated` opcode (`opcode = 15`) with pre-computed pipeline registry index (`pipeline_index`) and target function index (`fn_index`) for $O(1)$ dispatch overhead.
+4. **IR Generation**: Emits a specialized `CallDecorated` opcode (`opcode = 15`) with pre-computed pipeline registry index (`pipeline_index`) and target function index (`fn_index`) for $O(1)$ dispatch overhead.
 
 ---
 

@@ -66,7 +66,7 @@ Backend interfaces and supported language features vary.
 | Backend | Status | CLI Flag | Source Path | Best For |
 |---|---|---|---|---|
 | **Interpreter** | ✅ Full | `adesh run` (default) | `src/execution/`, `src/backends/interpreter_backend/` | dev, debugging, REPL |
-| **JIT Compiler** | 🟡 Partial | `--njit` / `--jit-native` / `--native-jit` | `src/backends/jit/cranelift/`, `src/backends/jit/native/` | compute-intensive |
+| **JIT Compiler** | 🟡 Partial | `--njit` / `--jit-native` / `--native-jit` | `src/backends/jit/native/`, `src/backends/jit/optimizations/` | compute-intensive |
 | **AOT Native** | 🟠 Active (Default Build) | `adesh build` (default) / `--emit-adob` | `crates/adesh-codegen/`, `crates/adesh-object/`, `linker/` | standalone native compilation without LLVM or external dependencies |
 
 | **WebAssembly** | 🟡 Partial | `--wasm` | `src/backends/wasm_backend/`, `src/backends/wasm/` | browser, edge |
@@ -149,7 +149,7 @@ VIR instruction ──► interpreter dispatch (match on opcode)
 
 ## JIT Compiler
 
-**Sources:** `src/backends/jit/cranelift/`, `src/backends/jit/native/`, `src/backends/jit/array_ops/`, `src/backends/jit/optimizations/`, `src/backends/jit/mod.rs`
+**Sources:** `src/backends/jit/native/`, `src/backends/jit/optimizations/`, `src/backends/jit/mod.rs`
 
 The JIT compiler lowers VIR to Cranelift IR at runtime and executes the result from executable memory.
 
@@ -159,7 +159,7 @@ The JIT compiler lowers VIR to Cranelift IR at runtime and executes the result f
 VIR ──► Cranelift CLIF ──► Cranelift codegen ──► executable buffer (mmap RX)
           │                       │
       vir_to_clif           isa.emit (x64 / aarch64)
-      (src/backends/jit/cranelift/)
+      (src/backends/jit/native/)
 ```
 
 Because VIR is already SSA, mapping to Cranelift CLIF is direct — each VIR virtual register becomes a CLIF value, each `Phi` becomes a CLIF block param.
@@ -324,12 +324,7 @@ let y = square(7);
      mov  eax, edi
      ret
 
-5. Bytecode:
-     LOAD_CONST 7
-     CALL @square, 1
-     STORE y
-
-6. WASM:
+5. WASM:
      (func $square (param i32) (result i32)
        local.get 0
        local.get 0

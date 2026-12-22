@@ -8,7 +8,7 @@ sidebar_label: FS
 
 The **FS** builtin library is Adesh's unified filesystem and path API. It provides everything you need to read and write files, manage directories, list contents, compute hashes, watch for changes, work with paths, and even run transactional or batched file operations — all from a single `fs` namespace.
 
-It is backed by the operating system (interpreter, JIT, Native JIT, AOT) and polyfilled with an in-memory virtual filesystem on WebAssembly, so the same code runs everywhere.
+It is backed by the operating system (Interpreter, Native JIT, AOT) and polyfilled with an in-memory virtual filesystem on WebAssembly, so the same code runs everywhere.
 
 ## Namespaces
 

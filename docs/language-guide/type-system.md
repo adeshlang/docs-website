@@ -144,7 +144,7 @@ The `?.` operator compiles into a conditional branch instruction (`JUMP_IF_NULL`
 let host = config?.server?.host;
 ```
 
-Lowered Bytecode Opcodes:
+Lowered IR Operations:
 ```text
 LOAD_VAR       config
 JUMP_IF_NULL   .L_null_exit

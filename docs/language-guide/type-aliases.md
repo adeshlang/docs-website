@@ -315,7 +315,7 @@ Function Pointer / Closure Layout (16 bytes)
 |  Code Address Pointer (8 Bytes)    |  Environment Context Pointer (8B)  |
 +------------------------------------+------------------------------------+
   Points to native instructions        Points to captured heap values
-  or VM function block stub.           (or 0x00 for top-level functions).
+  or interpreted function stub.        (or 0x00 for top-level functions).
   Offset 0x00                         Offset 0x08
 ```
 

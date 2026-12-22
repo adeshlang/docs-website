@@ -157,7 +157,7 @@ The editor features a familiar modal architecture with intuitive transitions:
 | Shortcut | Action | Description |
 |---|---|---|
 | <kbd>F5</kbd> | **Run Program** | Execute active file with current backend. |
-| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | **Run with Backend** | Choose execution backend (JIT, VM, Interpreter, AOT) and run. |
+| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | **Run with Backend** | Choose execution backend (Interpreter, Native JIT, AOT) and run. |
 | <kbd>F6</kbd> | **Stop Execution** | Terminate currently running process/runner. |
 | <kbd>Ctrl</kbd>+<kbd>`</kbd> | **Toggle Output Drawer** | Open/collapse the bottom execution output log. |
 | <kbd>Ctrl</kbd>+<kbd>J</kbd> | **Toggle Interactive Terminal** | Focus interactive terminal shell. |
@@ -176,7 +176,7 @@ Press <kbd>:</kbd> in Normal mode to open the command prompt:
 | `:q!` | | Force quit discarding unsaved modifications. |
 | `:e <path>` | `<filepath>` | Open file at specified relative or absolute path. |
 | `:theme <name>` | `emerald`, `dracula`, `monokai`, `nord`, `github-dark` | Change color theme instantly. |
-| `:backend <name>` | `interpreter`, `vm`, `jit`, `native`, `aot` | Set default execution backend. |
+| `:backend <name>` | `interpreter`, `jit-native`, `aot` | Set default execution backend. |
 | `:set <option>` | `wrap`, `nowrap`, `relativenumber`, `number`, `tabsize=4` | Toggle editor configuration options. |
 | `:format` | | Format current document. |
 | `:goto <num>` | `<line_number>` | Jump to specific line. |

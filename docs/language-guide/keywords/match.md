@@ -282,7 +282,7 @@ Pattern names introduce fresh bindings — they do not compare against outer var
 
 - [Enums & Pattern Matching](../enums-pattern-matching) — tagged union layout, discriminant, jump tables
 - [if](./if) / [elif](./elif) / [else](./else) — conditional branching vs. pattern matching
-- [Control Flow](../control-flow) — `match` decision-tree lowering and bytecode
+- [Control Flow](../control-flow) — `match` decision-tree lowering and IR
 - [let](./let) — pattern bindings introduced by `match` arms
 - [typeof](./typeof) / [instanceof](./instanceof) — type queries vs. structural pattern matching
 - `src/parsing/lexer.rs:955`, `als/src/hover.rs:341`, `src/parsing/ast.rs` `Match`

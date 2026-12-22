@@ -104,7 +104,7 @@ let result = numbers
 
 ### Array Methods (Available on Array Values)
 
-These are called as methods on arrays (require VM mode for callbacks):
+These are called as methods on arrays:
 
 | Method | Description | Parameters |
 |--------|-------------|------------|
