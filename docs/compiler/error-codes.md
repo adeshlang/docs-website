@@ -56,15 +56,14 @@ adesh --explain list
   - [AD0005: Corrupt or invalid object-file format / ADOB payload](#ad0005)
   - [AD0006: Unsupported relocation type or target relocation overflow](#ad0006)
   - [AD0007: Unhandled runtime trap or virtual machine fault](#ad0007)
-- [Adesh Native Linker Codes](#adesh-native-linker-codes)
+- [Adesh Native Linker Codes](#linker-codes-overview)
   - [LNK001 – LNK016 Overview](#linker-codes-overview)
 
 ---
 
 ## Rust-Compatible Error Codes
 
-<a id="e0106"></a>
-### E0106 — Missing lifetime specifier
+### E0106 — Missing lifetime specifier {#e0106}
 
 - **Severity**: Error
 - **Phase**: TypeCheck / Ownership
@@ -90,8 +89,7 @@ adesh --explain list
 
 ---
 
-<a id="e0277"></a>
-### E0277 — Trait or interface bound not satisfied
+### E0277 — Trait or interface bound not satisfied {#e0277}
 
 - **Severity**: Error
 - **Phase**: TypeCheck
@@ -119,8 +117,7 @@ adesh --explain list
 
 ---
 
-<a id="e0308"></a>
-### E0308 — Mismatched types
+### E0308 — Mismatched types {#e0308}
 
 - **Severity**: Error
 - **Phase**: TypeCheck
@@ -146,8 +143,7 @@ adesh --explain list
 
 ---
 
-<a id="e0381"></a>
-### E0381 — Use of possibly uninitialized variable
+### E0381 — Use of possibly uninitialized variable {#e0381}
 
 - **Severity**: Error
 - **Phase**: Ownership / Semantic
@@ -176,8 +172,7 @@ adesh --explain list
 
 ---
 
-<a id="e0382"></a>
-### E0382 — Use of moved value
+### E0382 — Use of moved value {#e0382}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -205,8 +200,7 @@ adesh --explain list
 
 ---
 
-<a id="e0384"></a>
-### E0384 — Reassignment to immutable variable
+### E0384 — Reassignment to immutable variable {#e0384}
 
 - **Severity**: Error
 - **Phase**: Semantic / Ownership
@@ -228,8 +222,7 @@ adesh --explain list
 
 ---
 
-<a id="e0416"></a>
-### E0416 — Identifier bound more than once in pattern
+### E0416 — Identifier bound more than once in pattern {#e0416}
 
 - **Severity**: Error
 - **Phase**: Parser / Semantic
@@ -253,8 +246,7 @@ adesh --explain list
 
 ---
 
-<a id="e0425"></a>
-### E0425 — Cannot find value or variable in scope
+### E0425 — Cannot find value or variable in scope {#e0425}
 
 - **Severity**: Error
 - **Phase**: Semantic
@@ -283,8 +275,7 @@ adesh --explain list
 
 ---
 
-<a id="e0428"></a>
-### E0428 — Duplicate identifier defined in same scope
+### E0428 — Duplicate identifier defined in same scope {#e0428}
 
 - **Severity**: Error
 - **Phase**: Semantic
@@ -307,8 +298,7 @@ adesh --explain list
 
 ---
 
-<a id="e0499"></a>
-### E0499 — Cannot borrow variable as mutable more than once at a time
+### E0499 — Cannot borrow variable as mutable more than once at a time {#e0499}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -337,8 +327,7 @@ adesh --explain list
 
 ---
 
-<a id="e0502"></a>
-### E0502 — Cannot borrow variable as mutable while already borrowed as immutable
+### E0502 — Cannot borrow variable as mutable while already borrowed as immutable {#e0502}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -365,8 +354,7 @@ adesh --explain list
 
 ---
 
-<a id="e0505"></a>
-### E0505 — Cannot move out of variable because it is borrowed
+### E0505 — Cannot move out of variable because it is borrowed {#e0505}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -392,8 +380,7 @@ adesh --explain list
 
 ---
 
-<a id="e0506"></a>
-### E0506 — Cannot assign to variable because it is borrowed
+### E0506 — Cannot assign to variable because it is borrowed {#e0506}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -419,8 +406,7 @@ adesh --explain list
 
 ---
 
-<a id="e0515"></a>
-### E0515 — Cannot return reference to local variable or temporary
+### E0515 — Cannot return reference to local variable or temporary {#e0515}
 
 - **Severity**: Error
 - **Phase**: Ownership / Lowering
@@ -447,8 +433,7 @@ adesh --explain list
 
 ---
 
-<a id="e0597"></a>
-### E0597 — Borrowed value does not live long enough
+### E0597 — Borrowed value does not live long enough {#e0597}
 
 - **Severity**: Error
 - **Phase**: Ownership
@@ -475,8 +460,7 @@ adesh --explain list
 
 ---
 
-<a id="e0631"></a>
-### E0631 — Closure or function argument type mismatch in higher-order call
+### E0631 — Closure or function argument type mismatch in higher-order call {#e0631}
 
 - **Severity**: Error
 - **Phase**: TypeCheck
@@ -499,8 +483,7 @@ adesh --explain list
 
 ---
 
-<a id="e0733"></a>
-### E0733 — Async recursion requires heap indirection
+### E0733 — Async recursion requires heap indirection {#e0733}
 
 - **Severity**: Error
 - **Phase**: TypeCheck / Lowering
@@ -528,8 +511,7 @@ adesh --explain list
 
 ## Adesh-Specific Diagnostic Codes
 
-<a id="ad0001"></a>
-### AD0001 — Unrecognized character or malformed token
+### AD0001 — Unrecognized character or malformed token {#ad0001}
 
 - **Severity**: Error
 - **Phase**: Lexer
@@ -551,8 +533,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0002"></a>
-### AD0002 — Syntax error or unrecoverable parse sequence
+### AD0002 — Syntax error or unrecoverable parse sequence {#ad0002}
 
 - **Severity**: Error
 - **Phase**: Parser
@@ -575,8 +556,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0003"></a>
-### AD0003 — Await expression outside async function context
+### AD0003 — Await expression outside async function context {#ad0003}
 
 - **Severity**: Error
 - **Phase**: TypeCheck / Semantic
@@ -600,8 +580,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0004"></a>
-### AD0004 — Embedded mode heap allocation prohibited
+### AD0004 — Embedded mode heap allocation prohibited {#ad0004}
 
 - **Severity**: Error
 - **Phase**: Ownership / Semantic
@@ -622,8 +601,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0005"></a>
-### AD0005 — Corrupt or invalid object-file format / ADOB payload
+### AD0005 — Corrupt or invalid object-file format / ADOB payload {#ad0005}
 
 - **Severity**: Error
 - **Phase**: Linker / Object
@@ -635,8 +613,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0006"></a>
-### AD0006 — Unsupported relocation type or target relocation overflow
+### AD0006 — Unsupported relocation type or target relocation overflow {#ad0006}
 
 - **Severity**: Error
 - **Phase**: Linker
@@ -649,8 +626,7 @@ adesh --explain list
 
 ---
 
-<a id="ad0007"></a>
-### AD0007 — Unhandled runtime trap or virtual machine fault
+### AD0007 — Unhandled runtime trap or virtual machine fault {#ad0007}
 
 - **Severity**: Error
 - **Phase**: Runtime
@@ -667,8 +643,7 @@ adesh --explain list
 
 ---
 
-<a id="linker-codes-overview"></a>
-## Adesh Native Linker Codes
+## Adesh Native Linker Codes {#linker-codes-overview}
 
 The native linker (`adesh-linker`) produces structured `LNK###` errors for binary generation:
 

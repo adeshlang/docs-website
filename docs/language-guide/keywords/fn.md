@@ -20,7 +20,7 @@ fn add(a: i32, b: i32): i32 {
 
 // No explicit return type: inferred
 fn greet(name: string) {
-    print(f"Hello, {name}!");
+    print(`Hello, ${name}!`);
 }
 
 print(add(2, 3));

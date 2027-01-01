@@ -1,254 +1,68 @@
 ---
 id: overview
-title: Execution Backends Overview
+title: One program, four engines
 sidebar_label: Overview
+description: Compare the Adesh interpreter, JIT, native compiler and WebAssembly target, and choose the right one.
 ---
 
-# Execution Backends Overview
+# One program, four engines
 
-Adesh separates the source language from the execution model, so the same program can run in the interpreter during development or be compiled for a native or web target.
+Write the file once. The command decides how it runs.
 
-:::important Primary Execution Reference & Experimental Status
-**Adesh is an Experimental Programming Language.**
+```adesh title="till.adesh"
+class Till {
+  Till(rate: i64) { this.rate = rate; }
 
-The **Tree-Walk Interpreter** (`adesh run file.adesh`) is currently the **main reflection and primary source of truth** for Adesh execution, evaluation logic, and standard library behavior.
+  fn bill(items: i64, price: i64): i64 {
+    let total = items * price;
+    return total + total * this.rate / 100;
+  }
+}
 
-The supported execution targets are:
-1. **Interpreter** (Reference implementation & source of truth)
-2. **JIT Compiler** (Native machine code generation at runtime)
-3. **AOT Native Compilation** (Self-contained native compilation without LLVM or external toolchain dependencies)
-4. **WASM** (WebAssembly for browser and edge deployment)
-
-The JIT compiler, native AOT, and WASM targets are under **active development** (`EXPERIMENTAL` / `PARTIAL` status).
-:::
-
-## Execution targets
-
-| Target | Status | Best For | Command |
-|--------|--------|----------|---------|
-| **Interpreter** | Reference | Development, debugging, REPL | `adesh run file.adesh` |
-| **JIT Compiler** | Partial | Compute-heavy workloads | `adesh run --njit file.adesh` |
-| **AOT Native Compilation** | Partial | Standalone native binaries (zero LLVM dependency) | `adesh build file.adesh` |
-| **WASM** | Partial | Web and edge deployment | `adesh compile-wasm file.adesh` |
-
-## Performance & Baseline
-
-No speedup guarantees are published while the native targets are experimental. Run the bundled programs on your own hardware with the exact toolchain version you plan to deploy:
-
-- [`examples/fib/`](https://github.com/adeshlang/adeshlang/tree/main/examples/fib)
-- [`examples/backends/`](https://github.com/adeshlang/adeshlang/tree/main/examples/backends)
-- [`examples/benchmarks/`](https://github.com/adeshlang/adeshlang/tree/main/examples/benchmarks)
-
-The interpreter is the correctness baseline: every optimized target must match its observable semantics before it is considered complete.
-
-## Choosing a target
-
-### Development
-
-**Recommended: Interpreter**
+fn main() {
+  let till = new Till(5);
+  println(`total: ${till.bill(4, 150)}`);
+}
+```
 
 ```bash
-adesh run src/main.adesh
+adesh run till.adesh                                  # interpreter
+adesh run --njit till.adesh                           # JIT
+adesh build till.adesh -o till                        # native executable
+adesh build --target=wasm32-unknown-wasi till.adesh   # WebAssembly
 ```
 
-Instant startup, the best diagnostics, and the easiest debugging experience.
+Each prints `total: 630`.
 
-### Compute-heavy workloads
+## Which one?
 
-**JIT Compiler**
+| Engine | Choose it to | Keep in mind |
+| --- | --- | --- |
+| [Interpreter](/docs/backends/interpreter) | Write, debug and explore | The slowest for heavy loops. It is the reference for how the language behaves |
+| [JIT](/docs/backends/native-jit) | Run heavy computation without a build step | `--njit` needs an x86-64 processor |
+| [Native](/docs/backends/aot) | Ship a program | Built for one system at a time |
+| [WebAssembly](/docs/backends/webassembly) | Run in browsers and WASI hosts | Supports a smaller part of the language |
+
+## What they share
+
+All four use the same parser, type checker and memory-safety checks. A use after move is an error everywhere, before anything runs.
+
+They are not identical after that. The [limitations page](/docs/limitations) has a table of 35 features tested on each engine.
+
+## Choose by name
+
+`--backend` accepts `interpreter`, `njit`, `aot` (or `native`) and `wasm`. Any other name stops with `Invalid backend`.
 
 ```bash
-adesh run --njit src/main.adesh
+adesh run --backend=njit till.adesh
 ```
 
-Compiles hot code to native machine code at runtime without requiring an ahead-of-time build step.
-
-### Standalone Distribution
-
-**AOT Native Compilation**
+To run your tests on several engines at once:
 
 ```bash
-adesh build src/main.adesh -o myapp
-./myapp
+adesh test --runtimes=interp,njit,aot
 ```
 
-Produces a standalone native executable using the built-in compiler, ADOB v3 object format, and `adeshlink` linker—with **no dependency on LLVM, Clang, GCC, MSVC, or external linkers**.
+## Engines you may have read about
 
-### Web and Edge
-
-**WASM**
-
-```bash
-adesh compile-wasm src/lib.adesh -o lib.wasm
-```
-
-```html
-<script type="module">
-  import { AdeshModule } from './lib.wasm';
-  const module = await AdeshModule.instantiate();
-</script>
-```
-
-Sandboxed execution that runs in browsers and edge runtimes.
-
-## Backend Architecture
-
-### Native Compilation Pipeline
-
-```
-Source Code (.adesh)
-    ↓
-┌─────────────────────────────────────────┐
-│ Frontend (src/parsing/)                 │
-│  • Lexer → Parser → AST                 │
-│  • Type checking & Semantic Analysis    │
-└─────────────────────────────────────────┘
-    ↓
-┌─────────────────────────────────────────┐
-│ High-Level IR (HIR)                     │
-│  • Desugaring & Scope Explicitation     │
-│  • Constant Folding                     │
-└─────────────────────────────────────────┘
-    ↓
-┌─────────────────────────────────────────┐
-│ Borrow Checker & MIR                    │
-│  • Ownership Graph & ARC Insertion      │
-│  • Move Analysis (Compile-Time Safety)  │
-└─────────────────────────────────────────┘
-    ↓
-┌──────────────────────────────────────────────────┐
-│ Target Selection                                 │
-├──────────────┬──────────────┬─────────────┬──────┤
-│ Interpreter  │ JIT Compiler │ AOT Native  │ WASM │
-└──────────────┴──────────────┴─────────────┴──────┘
-```
-
-For the **AOT Native Compilation** path, lowering proceeds through Machine IR directly into the **ADOB v3** binary container and links via `adeshlink` into native PE, ELF, and Mach-O executables without invoking any external compiler or linker.
-
-### Key Components
-
-1. **Frontend** (`src/parsing/`)
-   - Lexer: Tokenization and source tracking
-   - Parser: Typed Abstract Syntax Tree generation
-   - Semantic Engine: Static type inference, generic resolution, and safety verification
-
-2. **IR Layers**
-   - HIR (`src/ir/hir/`): High-level intermediate representation
-   - MIR (`src/ir/mir/`): Middle-level IR for borrow checking and move semantics
-   - Machine IR (`crates/adesh-codegen/`): Platform register allocation and instruction emission
-
-3. **Execution targets**
-   - **Interpreter**: AST tree-walk reference interpreter
-   - **JIT Compiler**: Runtime machine code generator (Cranelift)
-   - **AOT Native**: Self-contained native compilation toolchain (ADOB v3 + `adeshlink`)
-   - **WASM**: Standalone WebAssembly emitter
-
-## Usage Examples
-
-### Switching targets
-
-```bash
-# Development: run via the interpreter
-adesh run compute.adesh
-
-# Compute acceleration: run via the JIT compiler
-adesh run --njit compute.adesh
-
-# Compile to a standalone native binary (zero LLVM/C dependencies)
-adesh build compute.adesh -o compute
-./compute
-
-# Compile to WebAssembly
-adesh compile-wasm compute.adesh -o compute.wasm
-```
-
-### Profiling and Analysis
-
-```bash
-# Dump intermediate representations
-adesh run --dump-ast program.adesh
-adesh run --dump-hir program.adesh
-
-# Performance profiling
-adesh run --profile program.adesh
-
-# Trace execution
-adesh run --trace program.adesh
-```
-
-### Optimization Levels for Native Builds
-
-```bash
-# Debug / fast compilation
-adesh build -O0 program.adesh -o program
-
-# Default optimizations
-adesh build -O2 program.adesh -o program
-
-# Maximum optimization (inlining, linker ICF & GC sections)
-adesh build -O3 program.adesh -o program
-
-# Size-optimized binary
-adesh build -Os program.adesh -o program
-```
-
-## Target-specific considerations
-
-### Interpreter
-
-**Pros:**
-- ✅ Instant startup
-- ✅ Authoritative source of truth and best diagnostics
-- ✅ Easy debugging and full REPL environment
-
-**Cons:**
-- ❌ Slower execution for tight numeric loops
-- ❌ Higher memory per operation
-
-**Best for:** Development, prototyping, testing, scripts
-
-### JIT Compiler
-
-**Pros:**
-- ✅ Runtime native code generation
-- ✅ No manual build step required
-- ✅ Native CPU execution speed for compute-intensive functions
-
-**Cons:**
-- ❌ JIT runtime compilation overhead on startup
-- ❌ Memory footprint from in-memory code generation
-
-**Best for:** Compute-heavy scripts and server workloads
-
-### AOT Native Compilation
-
-**Pros:**
-- ✅ Standalone native executables with instant startup
-- ✅ Zero external dependencies: no LLVM, Clang, GCC, or MSVC needed
-- ✅ Compact binaries (Windows PE from ~4 KB)
-- ✅ Zero runtime garbage collection
-
-**Cons:**
-- ❌ Ahead-of-time compile step required
-- ❌ Platform-specific binaries
-
-**Best for:** CLI tools, distributed applications, systems software
-
-### WASM
-
-**Pros:**
-- ✅ Browser and edge deployment
-- ✅ Sandboxed security
-- ✅ Portable bytecode execution
-
-**Cons:**
-- ❌ Requires a WebAssembly host runtime or browser environment
-
-**Best for:** Web applications, serverless edge computing
-
-## Next steps
-
-- **[Interpreter](interpreter)** — Direct tree-walk interpretation & REPL details
-- **[JIT Compiler](native-jit)** — Runtime native machine code compilation
-- **[AOT (Native)](aot)** — Ahead-of-time native compilation without LLVM or external tools
-- **[WebAssembly](webassembly)** — WASM compilation and browser integration
+Older documents mention a bytecode VM and adaptive, tiered and mixed JIT modes. They are not supported. GPU output does not exist as a usable engine.

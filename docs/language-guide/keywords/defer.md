@@ -65,9 +65,9 @@ Defsers in the same scope form a stack:
 
 ```adesh
 fn order() {
-    defer print("A");  // registered 1st → runs 3rd
-    defer print("B");  // registered 2nd → runs 2nd
-    defer print("C");  // registered 3rd → runs 1st
+    defer { print("A"); }  // registered 1st → runs 3rd
+    defer { print("B"); }  // registered 2nd → runs 2nd
+    defer { print("C"); }  // registered 3rd → runs 1st
     print("body");
 }
 // Output: body, C, B, A
@@ -246,7 +246,7 @@ async fn spawnDefer() {
 ```adesh
 for item in items {
     let f = FS.open(item, "r");
-    defer f.close(); // runs EACH iteration, not after loop
+    defer { f.close(); } // runs EACH iteration, not after loop
 }
 // If you need one defer after the loop, move it outside:
 let files = [];

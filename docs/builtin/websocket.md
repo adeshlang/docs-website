@@ -191,7 +191,7 @@ server.onConnection(fn(conn) {
         let msg = conn.receive();
         if (msg.type == "text") {
             print("Text:", msg.payload);
-            conn.sendText(f"Echo: {msg.payload}");
+            conn.sendText(`Echo: ${msg.payload}`);
         } else if (msg.type == "binary") {
             conn.sendBinary(msg.payload);
         } else if (msg.type == "ping") {
@@ -351,19 +351,19 @@ import WebSocket;
 
 let server = WebSocket.server({ port: 8099, bind_address: "127.0.0.1" });
 server.onConnection(fn(conn) {
-    print(f"Client {conn.id} connected from {conn.remoteAddr}");
+    print(`Client ${conn.id} connected from ${conn.remoteAddr}`);
     conn.sendText("Welcome to Adesh chat!");
     while (conn.isConnected()) {
         let msg = conn.receive();
         if (msg.type == "text") {
-            print(f"[{conn.id}] {msg.payload}");
+            print(`[${conn.id}] ${msg.payload}`);
             // broadcast to all
             for c in server.connections() {
-                if (c.id != conn.id) { c.sendText(f"[{conn.id}]: {msg.payload}"); }
+                if (c.id != conn.id) { c.sendText(`[${conn.id}]: ${msg.payload}`); }
             }
         } else if (msg.type == "close") { break; }
     }
-    print(f"Client {conn.id} disconnected");
+    print(`Client ${conn.id} disconnected`);
 });
 server.listen();
 

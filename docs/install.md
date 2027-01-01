@@ -550,3 +550,16 @@ curl -sL https://github.com/adeshlang/adeshlang/releases/download/v0.3.1/SHA256S
 # Windows PowerShell
 Get-FileHash -Algorithm SHA256 .\AdeshLang-0.3.0-x86_64-windows-setup.exe
 ```
+
+## Build from source
+
+The installers give you the latest release, 0.3.1. To try 0.4.0 before it is released, build the `main` branch. You need Git and [Rust](https://rustup.rs).
+
+```bash
+git clone https://github.com/adeshlang/adeshlang
+cd adeshlang
+cargo build --bin adesh --bin adl
+./target/debug/adesh --version
+```
+
+[What's new in 0.4.0](/docs/whats-new) lists the changes.

@@ -31,7 +31,7 @@ export const adeshCodeTheme: PrismTheme = {
       style: { color: '#9ff5c9' },
     },
     {
-      types: ['string'],
+      types: ['string', 'template-string'],
       style: { color: '#8fe3b0' },
     },
     {
@@ -49,6 +49,10 @@ export const adeshCodeTheme: PrismTheme = {
     {
       types: ['regex', 'important', 'variable'],
       style: { color: '#f0b6ff' },
+    },
+    {
+      types: ['interpolation', 'expression'],
+      style: { color: '#ffd48a' },
     },
   ],
 };

@@ -28,7 +28,7 @@ counter = 100; // Valid: binding is reassigned in-place
 `const` bindings declare immutable values evaluated strictly at compile time. They require explicit type annotations and must be initialized with constant expressions:
 
 ```adesh
-const BUFFER_CAPACITY: usize = 1024 * 64; // Evaluated at compile time
+const BUFFER_CAPACITY: u64 = 1024 * 64; // Evaluated at compile time
 const PROT_FLAGS: u32 = 0x07;
 ```
 

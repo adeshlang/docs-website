@@ -14,7 +14,7 @@ The `const` keyword declares a value that is evaluated at compile time. Constant
 ## Syntax & Example
 
 ```adesh
-const MAX_BUFFER_SIZE: usize = 1024 * 1024;
+const MAX_BUFFER_SIZE: u64 = 1024 * 1024;
 const DEFAULT_TIMEOUT: u64 = 30;
 const APP_NAME: string = "AdeshServer";
 ```

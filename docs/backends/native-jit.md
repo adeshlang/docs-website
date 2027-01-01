@@ -1,110 +1,58 @@
 ---
 id: native-jit
-title: JIT Compiler Backend
-sidebar_label: JIT Compiler
+title: JIT compiler
+sidebar_label: JIT compiler
+description: Run Adesh programs as machine code without a build step, using the Cranelift or the Adesh JIT.
 ---
 
-# JIT Compiler Backend
+# JIT compiler
 
-The **JIT (Just-In-Time) Compiler** backend executes Adesh programs by compiling LIR (Low-level IR) directly into native machine code at runtime.
-
----
-
-## 1. Engine and Architecture
-
-The JIT compiler uses **Cranelift** (not LLVM) as its runtime code generator. It compiles LIR blocks into Cranelift IR, optimizes them using built-in optimization passes, and emits native CPU machine code (x86_64 or AArch64) directly into executable memory.
-
-### Compilation Pipeline
-```
-Adesh Source
-      ↓
-     LIR (Low-level IR)
-      ↓
-Cranelift IR CodeGen
-      ↓
-Optimization Passes
-      ↓
-Native Machine Code (in-memory)
-      ↓
-Zero-Overhead Native Call
-```
-
-### Performance Characteristics
-* **Compilation Speed**: Less than 10ms per function.
-* **Execution Speed**: Native machine code generated at runtime; no interpreter loop dispatch.
-* **Zero Overhead**: Direct memory read/write instructions (1-2ns load/store) and native memory management without garbage collection pauses.
-
----
-
-## 2. Command Line Usage
-
-Select the JIT Compiler backend using the execution flags:
+The JIT turns your program into machine code in memory and runs it at once. You keep the short loop of an interpreter and lose most of the waiting.
 
 ```bash
-# Run program with JIT compilation
-adesh run --njit program.adesh
-adesh run --jit-native program.adesh
-adesh run --native-jit program.adesh
+adesh run --njit app.adesh
 ```
 
----
+`--jit-native` and `--native-jit` mean the same.
 
-## 3. Print and Pretty Printing System
+## Two JITs
 
-The JIT compiler backend integrates with a Rust-side runtime bridge (`runtime_bridge.rs`) to support first-class pretty printing, styling, and color formatting.
+| Flag | Code generator |
+| --- | --- |
+| `--njit` | Cranelift |
+| `--adesh-njit` | Adesh's own, the same one that native builds use |
 
-### Supported Data Types
-* **Primitives**: `int`, `float`, `string`, `bool`, `null`.
-* **Sized Types**: `i8` to `i128`, `u8` to `u128`, `f32`, `f64`.
-* **Collections**: Arrays, Objects, Tuples, Sets (rendered as arrays).
-* **BigInt**: Arbitrary precision integers.
-* **Nested Structures**: Properly formats recursive and deeply nested data structures.
+If a program uses `async` or the networking modules, `--njit` switches to the Adesh JIT. The first line of output names the one in use:
 
-### Pretty Printing Modes
-Pass options as an object parameter in `print()`:
+```text
+[engine] Adesh Native JIT
+```
+
+## When it helps
+
+Use it for loops, arithmetic and work on arrays. Short scripts gain little, because compiling also takes time. For a program you run often or give to others, [build it](/docs/backends/aot) instead.
+
+## Checks stay on
+
+Integer overflow and out-of-range array access raise an error, and you can catch them:
 
 ```adesh
-let user = { name: "Alice", age: 30 };
-
-// 1. Full Mode (default pretty) - Indented with type annotations
-print(user, { pretty: true });
-// Output:
-// {
-//   name: "Alice" ⟨string⟩,
-//   age: 30 ⟨int⟩
-// } ⟨object⟩
-
-// 2. Compact Mode - Inline without indentation or types
-print(user, { pretty: "compact" });
-// Output: {name: "Alice", age: 30}
-
-// 3. Simple Mode - Normal unformatted output
-print(user, { pretty: "simple" });
+fn main() {
+  let a = [1, 2];
+  try {
+    println(a[5]);
+  } catch (e) {
+    println("caught");
+  }
+}
 ```
 
-### Text Styling and Colors
-The JIT backend compiles print options into ANSI escape sequences at compile-time:
+## Limits
 
-* **Text Colors**: `color` Accepts hex strings (e.g. `"#FF0000"`).
-* **Background Colors**: `background` Accepts hex strings.
-* **Text Styles**: `bold: true`, `italic: true`, `underline: true`, `strikethrough: true`.
-* **Layout**: `sep` (separator between parameters) and `end` (custom suffix).
-* **IO Controls**: `file` (path to write output directly to a file) and `flush: true` (flushes stdout buffer).
+- `--njit` works on x86-64 only.
+- `region` blocks are refused by `--njit`.
+- Some string and array methods are missing and raise an error that names them.
+- The destructor of an instance may run only when the program ends.
+- Integers without a declared type can behave differently at 2^62 and above.
 
-```adesh
-// Print SUCCESS message in bold green
-print("SUCCESS:", "Operation complete", {
-    color: "#00FF00",
-    bold: true,
-    sep: " "
-});
-```
-
----
-
-## 4. Current Limitations & Workarounds
-
-* **Function Call Stack Limit**: Compiling complex recursive function loops with heavy printing inside nested blocks can trigger compiler stack limits.
-  * *Workaround*: Move heavy formatting logic to module-level execution, or use the standard Interpreter if deep recursion limits are hit.
-* **Builtin Date/Time Formatting**: Builtin Time/Date object parsing has partial JIT compiler compatibility.
-  * *Workaround*: Format dates as strings in user space before passing them to the JIT compiler.
+See the [full comparison](/docs/limitations). If the JIT and the interpreter give different results, the interpreter is right and we would like a [bug report](https://github.com/adeshlang/adeshlang/issues).

@@ -47,9 +47,6 @@ adesh build main.adesh -o bin/app.exe
 # Emit native ADOB (Adesh Native Object Binary) object file
 adesh build main.adesh --emit-adob -o target/main.adob
 
-# Build static library (.lib / .a)
-adesh build math.adesh --lib -o libmath.lib
-
 # Build shared library (.dll / .so)
 adesh build api.adesh --shared -o api.dll
 
@@ -91,11 +88,11 @@ Manages installed toolchain profiles, cross-compilation targets, and external to
 # List available and active toolchains
 adesh toolchain list
 
-# Discover and register host system compilers and linkers into Adesh
-adesh toolchain --external install
+# Check that the native toolchain is ready
+adesh toolchain check
 
-# Install a specific cross-compilation toolchain
-adesh toolchain install aarch64-unknown-linux-gnu
+# Register an external cross-compilation toolchain
+adesh toolchain external install gcc-aarch64
 ```
 
 ---
@@ -184,25 +181,46 @@ For full details and keybindings, see the [TUI Code Editor Documentation](/docs/
 
 ---
 
-## Testing Options (`adesh run --test`)
+## More commands
 
-Adesh includes a built-in test runner.
+| Command | What it does |
+|---|---|
+| `adesh new <dir>`, `adesh init [dir]` | Create a project |
+| `adesh lint [file]` | Run semantic, type and memory-safety checks |
+| `adesh bench [file]` | Time a program with the interpreter |
+| `adesh docs <file> <dir>` | Generate documentation |
+| `adesh target` | List every target and how well it is tested |
+| `adesh wasm inspect`, `validate`, `benchmark` | Work with WebAssembly files |
+| `adesh size <file>` | Show what takes up space in an object file |
+| `adesh monitor` | Open the [Observatory](/docs/tools/observatory) |
+| `adesh ai` | Use [Adesh Intelligence](/docs/tools/ai) |
+| `adesh crypto sha256 <file>` | Hash a file |
+| `adesh update`, `adesh rollback` | Install the latest version, or go back |
+| `adesh --explain <code>` | Explain a diagnostic code |
+
+Add `--help` to any command for its options.
+
+---
+
+## Testing (`adesh test`)
+
+Adesh includes a built-in test runner. `adesh run --test` does the same as `adesh test`.
 
 ```bash
 # Run all tests in a test file
-adesh run --test tests/math_test.adesh
+adesh test tests/math_test.adesh
 
 # Run a specific test by name
-adesh run --test --test-name test_addition tests/math_test.adesh
+adesh test --test-name test_addition tests/math_test.adesh
 
 # Stop on first test failure
-adesh run --test --fail-fast tests/suite.adesh
+adesh test --fail-fast tests/suite.adesh
 
-# Benchmark across backends (Interpreter vs Native JIT vs AOT)
-adesh run --test --backend-check tests/integration.adesh
+# Run the same tests on every backend
+adesh test --backend-check tests/integration.adesh
 
 # Output machine-readable JSON for CI pipelines
-adesh run --test --format json tests/suite.adesh > results.json
+adesh test --format json tests/suite.adesh > results.json
 ```
 
 ---
@@ -211,8 +229,11 @@ adesh run --test --format json tests/suite.adesh > results.json
 
 | Flag | Backend Mode | Description |
 |---|---|---|
-| `--interpreter` | Interpreter | Standard interpreter (default, 100% feature coverage) |
+| `--interpreter` | Interpreter | Standard interpreter (default) |
 | `--jit-native`, `--njit` | Native Cranelift JIT | Compiles LIR directly to native x86_64/ARM machine code at runtime |
+| `--adesh-jit` | Adesh JIT | The in-house JIT, built on Adesh's own code generator |
+| `--aot` | Native | Builds a native executable, then runs it |
+| `--wasm` | WebAssembly | Runs the program as WebAssembly with Wasmtime |
 | `--gpu` | GPU MLIR | Experimental MLIR lowering target for CUDA/Vulkan (debug builds) |
 
 ---

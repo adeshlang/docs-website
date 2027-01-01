@@ -41,7 +41,7 @@ export default function BundledTools(): JSX.Element {
             </div>
             <h3>Adesh Runtime Observatory</h3>
             <p>
-              Live telemetry for every Adesh session: CPU and memory metrics, compiler and linker
+              Live telemetry while the Observatory is open: CPU and memory metrics, compiler and linker
               stage timelines, exit codes, and exportable reports backed by durable SQLite history.
             </p>
             <div className="bundled-interfaces">

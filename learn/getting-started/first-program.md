@@ -66,8 +66,8 @@ fn main() {
     print("Enter your name: ");
     let name = io::read_line();
     
-    // String interpolation using f"..."
-    print(f"Welcome to systems programming in Adesh, {name.trim()}!");
+    // String interpolation using `...`
+    print(`Welcome to systems programming in Adesh, ${name.trim()}!`);
 }
 ```
 
@@ -105,9 +105,9 @@ fn main() {
     let room_temp_f = celsius_to_fahrenheit(room_temp_c);
 
     print("=== Temperature Conversions ===");
-    print(f"{boiling_f}°F is {boiling_c}°C");
-    print(f"{freezing_f}°F is {freezing_c}°C");
-    print(f"{room_temp_c}°C is {room_temp_f}°F");
+    print(`${boiling_f}°F is ${boiling_c}°C`);
+    print(`${freezing_f}°F is ${freezing_c}°C`);
+    print(`${room_temp_c}°C is ${room_temp_f}°F`);
 }
 ```
 

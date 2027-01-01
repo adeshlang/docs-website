@@ -1,108 +1,66 @@
 ---
 id: profiling
-title: Performance Profiling
+title: Profiling
 sidebar_label: Profiling
-description: Comprehensive CPU, memory, allocation, and flamegraph profiling tools in Adesh.
+description: Find out where an Adesh program spends its time and memory.
 ---
 
-# Performance Profiling
+# Profiling
 
-Adesh provides native profiling tools to diagnose CPU bottlenecks, analyze memory allocations, and generate interactive visual **flamegraphs** for mission-critical code.
+Start with the built-in commands. Move to your system's profiler when you need to see individual functions.
 
-```
-┌───────────────────────────────────────────────────────────┐
-│                 Profiling Infrastructure                  │
-├───────────────────────────────────────────────────────────┤
-│  • High-Resolution Hardware Counters (RDTSC / PMU)        │
-│  • Zero-GC Allocation Tracking (ARC retain/release events)│
-│  • Interactive Flamegraph SVG Generation                  │
-└───────────────────────────────────────────────────────────┘
-```
-
----
-
-## 1. Built-in CLI Profiler
-
-Enable the integrated sampling profiler using the `--profile` flag:
+## Time and memory of one run
 
 ```bash
-# Run program and generate execution profile summary
-adesh run --profile src/main.adesh
+# Print the total execution time
+adesh run --profile main.adesh
 
-# Generate interactive SVG Flamegraph
-adesh run --flamegraph=profile.svg src/main.adesh
-
-# Trace heap memory allocations and ARC lifecycle
-adesh run --trace-alloc src/main.adesh
+# Print the variables and how much memory each type uses
+adesh run --memory main.adesh
 ```
 
-### Sample Profiler Summary Output:
+`--profile` prints one number. It does not list functions, and Adesh does not draw flame graphs.
 
-```text
-========================================================================
-                      Adesh Execution Profile
-========================================================================
-Total Execution Time:    142.35 ms
-Sampling Frequency:      10,000 Hz
-Total Samples Collected: 1,423
-
-Top Functions by Self Time:
-Rank  Function                    Self Time (ms)  % Time   Invocations
-------------------------------------------------------------------------
- 1.   matrix_multiply             78.20 ms        54.9%    1
- 2.   adesh_alloc::arc_clone      18.45 ms        13.0%    9,225,000
- 3.   compute_sha256              14.10 ms         9.9%    500
- 4.   json_parse_payload          12.80 ms         9.0%    1,200
- 5.   process_http_stream          8.20 ms         5.8%    1,200
-------------------------------------------------------------------------
-Memory Summary:
- Peak Memory (RSS):       12.4 MB
- Total Allocations:       15,400
- Total Deallocations:     15,400
- Memory Leaks:            0 bytes (100% Safe)
- GC Pause Time:           0.00 ms (Zero-GC)
-========================================================================
-```
-
----
-
-## 2. Memory & Allocator Profiling
-
-Track heap allocations with high-precision metrics:
+## Benchmark a program
 
 ```bash
-adesh run --profile-memory app.adesh
+adesh bench benchmarks/sort.adesh
 ```
 
-### Key Metrics Tracked:
-- **Allocation Counts**: Total objects allocated in `adesh_alloc`.
-- **Live References**: Active ARC and Weak pointers in memory.
-- **Deallocation Latency**: 2ns deterministic drop timings.
-- **High Watermark**: Maximum heap utilization during application lifetime.
+`adesh bench` uses the interpreter. To time native code, build the program and time the executable:
 
----
-
-## 3. Integration with OS-Level Profilers
-
-AOT-compiled Adesh binaries produce standard DWARF and PDB debug symbols compatible with system profilers:
-
-### Linux (`perf`):
 ```bash
-# Compile optimized AOT binary with debug symbols
-adesh build -O3 -g -o server src/main.adesh
-
-# Record CPU profile
-perf record -g -- ./server
-
-# View report in terminal
-perf report -g 'graph,0.5,caller'
+adesh build sort.adesh -o sort
+time ./sort
 ```
 
-### macOS (`Instruments`):
+## Compare runs
+
+The [Observatory](/docs/tools/observatory) records the duration, CPU and memory of each run, so you can compare them later.
+
 ```bash
-# Profile with Xcode Instruments
-xcrun xctrace record --template 'Time Profiler' --launch -- ./server
+ADESH_OBSERVATORY_CAPTURE=1 adesh run main.adesh
+adesh monitor list
 ```
 
-### Windows (`ETW` / Visual Studio):
-Adesh emits native PDB symbols that open directly in Visual Studio Profiler and Windows Performance Analyzer (WPA).
+## Find the slow function
+
+Native executables keep their symbol names unless you pass `--strip`, so `perf` can name your functions on Linux:
+
+```bash
+adesh build main.adesh -o main
+perf record -g ./main
+perf report
+```
+
+Line-by-line information is not available: on Linux, `-g` does not add DWARF debug sections yet.
+
+## Find boxed values
+
+Boxed values are slower than typed ones. This lists each place the compiler had to use one, and why:
+
+```bash
+adesh build main.adesh --emit-boxing-report
+```
+
+Adding a type to the variable or parameter usually removes the box. See [Optimization](/docs/performance/optimization).

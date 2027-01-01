@@ -308,7 +308,7 @@ Errors include spans from `Span { line, col, line_text }` (`src/parsing/ast.rs:S
 
 ```adesh
 fn nll_demo() {
-    let mut buf: [i64] = [1,2,3];
+    let buf: [i64] = [1,2,3];
     let first = &buf[0];
     print(*first);       // last use of first
     buf.push(4);         // OK: first's lifetime ended

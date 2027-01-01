@@ -23,7 +23,8 @@ const footerLinks = [
       { label: 'Native compiler', to: '/docs/compiler/native-toolchain' },
       { label: 'ADOB v3 objects', to: '/docs/compiler/adob' },
       { label: 'adeshlink', to: '/docs/compiler/linker' },
-      { label: 'Type aliases', to: '/docs/language-guide/type-aliases' },
+      { label: 'What’s new', to: '/docs/whats-new' },
+      { label: 'Limitations', to: '/docs/limitations' },
     ],
   },
   {

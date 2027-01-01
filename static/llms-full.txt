@@ -11,7 +11,7 @@
 - **Version**: v0.4.0 — coming soon (native toolchain preview). Latest public release: https://github.com/adeshlang/adeshlang/releases/latest
 - **Creator**: Ajay Tainwala — Software Engineer, Full Stack Developer, Bengaluru — https://www.ajaytainwala.dev — GitHub https://github.com/ajaytainwala-dev — LinkedIn https://in.linkedin.com/in/ajay-tainwala
 - **Built with**: Rust (lexer, parser, AST, HIR, Machine IR, ADOB v3, adeshlink, Cranelift JIT, CLI)
-- **License**: MIT — https://github.com/adeshlang/adeshlang/blob/main/LICENSE
+- **License**: AdeshLang License v2.0 — https://github.com/adeshlang/adeshlang/blob/main/LICENSE
 - **Repository**: https://github.com/adeshlang/adeshlang
 - **Documentation**: https://www.adeshlang.org
 - **Philosophy**: Clear instructions, safety by default, performance with flexibility, progressive learning curve
