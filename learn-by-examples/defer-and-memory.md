@@ -25,12 +25,12 @@ fn processDatabaseTransaction() {
     print("1. Beginning database transaction");
     
     // Scheduled teardown 1 (runs last)
-    defer print("4. [Defer LIFO 2] Transaction status finalized");
+    defer { print("4. [Defer LIFO 2] Transaction status finalized"); }
     
     print("2. Performing table mutations");
 
     // Scheduled teardown 2 (runs first upon scope exit)
-    defer print("3. [Defer LIFO 1] Releasing database locks");
+    defer { print("3. [Defer LIFO 1] Releasing database locks"); }
 
     print("2b. Operations complete inside block");
 }

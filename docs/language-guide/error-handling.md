@@ -106,8 +106,8 @@ Callers match exhaustively:
 ```adesh
 let res = parse_int("42a");
 match res {
-    Result::Ok(n) => print(f"got {n}"),
-    Result::Err(e) => print(f"error at {e.line}:{e.col} {e.message}"),
+    Result::Ok(n) => print(`got ${n}`),
+    Result::Err(e) => print(`error at ${e.line}:${e.col} ${e.message}`),
 }
 ```
 
@@ -175,7 +175,7 @@ Inside `try`/`catch`, `?` on `Result::Err` may lower to `throw err` if the funct
 ```adesh
 fn with_cleanup(path: string): Result<string, Error> {
     let file = open_file(path)?; // if Err, no file to clean — no defer yet
-    defer file.close();          // only deferred if open succeeded
+    defer { file.close(); }          // only deferred if open succeeded
     let text = file.read_all()?; // if Err, file.close() runs before return
     return Ok(text);
 } // normal path: file.close() runs before Ok
@@ -353,7 +353,7 @@ async fn caller() {
     let res = await fetch("https://example.com");
     match res {
         Result::Ok(body) => print(body),
-        Result::Err(e) => print(f"fetch failed: {e.message}"),
+        Result::Err(e) => print(`fetch failed: ${e.message}`),
     }
 }
 ```
@@ -484,18 +484,18 @@ type FileError = { path: string, kind: string };
 fn safe_read(path: string): Result<string, FileError> {
     try {
         let file = open_file(path)?; // ? on I/O Result
-        defer file.close();
+        defer { file.close(); }
         let content = file.read_all()?; // ? on read Result
         if (content.len() == 0) { throw FileError { path: path, kind: "empty" }; }
         return Ok(content);
     } catch (e) {
-        return Err(FileError { path: path, kind: f"exception: {e.message}" });
+        return Err(FileError { path: path, kind: `exception: ${e.message}` });
     }
 }
 let res = safe_read("config.json");
 match res {
-    Result::Ok(text) => print(f"read {text.len()} bytes"),
-    Result::Err(err) => print(f"failed {err.path}: {err.kind}"),
+    Result::Ok(text) => print(`read ${text.len()} bytes`),
+    Result::Err(err) => print(`failed ${err.path}: ${err.kind}`),
 }
 ```
 

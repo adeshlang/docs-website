@@ -41,7 +41,7 @@ fn safe_divide(numerator: f64, denominator: f64): Result<f64, MathError> {
 
 fn calculate() {
     match safe_divide(10.0, 2.0) {
-        Ok(value) => print(f"Calculation result: {value}"),
+        Ok(value) => print(`Calculation result: ${value}`),
         Err(MathError::DivisionByZero) => print("Error: Cannot divide by zero"),
         Err(MathError::NegativeSquareRoot) => print("Error: Negative square root"),
     }
@@ -112,7 +112,7 @@ fn greet_user(users: [User], target_id: i64) {
 let opt: Option<i64> = Some(42);
 
 let val = opt.unwrap_or(0);                  // 42
-let mapped = opt.map(fn(x) => x * 2);        // Some(84)
+let mapped = opt.map((x) => x * 2);        // Some(84)
 let is_present = opt.is_some();              // true
 let is_empty = opt.is_none();                // false
 ```
@@ -130,7 +130,7 @@ fn process_log_file(file_path: string): Result<(), Error> {
     let file = fs::open(file_path, "r")?;
     
     // Guaranteed to close file upon function exit!
-    defer file.close();
+    defer { file.close(); }
 
     let buffer = file.read_all()?;
     let stats = parse_statistics(buffer)?; // If this returns Err, file.close() STILL executes!

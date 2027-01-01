@@ -210,7 +210,7 @@ let json_text = JSON.stringify(loaded);
 print("compact:", json_text);
 print("minify(pretty):", JSON.minify(JSON.pretty(json_text)));
 
-let bad = '{oops:';
+let bad = "{oops:";
 print("guarded:", JSON.tryParse(bad) == null ? "returned null" : "unexpected");
 ```
 

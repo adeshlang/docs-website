@@ -55,7 +55,7 @@ Adesh supports `async fn main()` directly as the application entry point:
 async fn main(): Result<(), Error> {
     print("Fetching user profile...");
     let user = await fetch_user_data("usr_1048")?;
-    print(f"Loaded user: {user.name} ({user.email})");
+    print(`Loaded user: ${user.name} (${user.email})`);
     return Ok(());
 }
 ```

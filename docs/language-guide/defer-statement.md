@@ -18,7 +18,7 @@ The `defer` statement postpones execution of an expression or block until the en
 ```adesh
 fn process_file(path: string): Result<(), Error> {
     let file = open_file(path)?;
-    defer file.close(); // Execution deferred until process_file exits
+    defer { file.close(); } // Execution deferred until process_file exits
 
     let buffer = file.read_all()?;
     return Ok(());
@@ -38,7 +38,7 @@ ExprStmt    ::= Expr ";"
 Examples:
 
 ```adesh
-defer file.close();
+defer { file.close(); }
 defer { mutex.unlock(); print("released"); }
 defer { if (temp_exists) { remove_file(tmp_path); } }
 ```
@@ -53,9 +53,9 @@ If multiple `defer` statements are declared within a single scope, they execute 
 
 ```adesh
 fn execute_sequence() {
-    defer print("Third (LIFO 1)");
-    defer print("Second (LIFO 2)");
-    defer print("First (LIFO 3)");
+    defer { print("Third (LIFO 1)"); }
+    defer { print("Second (LIFO 2)"); }
+    defer { print("First (LIFO 3)"); }
     print("Executing Body");
 }
 ```
@@ -82,10 +82,10 @@ Nested scopes unwind inner defers before outer defers:
 
 ```adesh
 fn nested() {
-    defer print("outer");
+    defer { print("outer"); }
     {
-        defer print("inner 2");
-        defer print("inner 1");
+        defer { print("inner 2"); }
+        defer { print("inner 1"); }
         print("body");
     } // inner 1, inner 2
     print("after inner");
@@ -100,7 +100,7 @@ Each loop iteration gets its own defer stack for that iteration's scope:
 ```adesh
 for item in items {
     let handle = acquire(item);
-    defer handle.release(); // runs at end of *this iteration*, LIFO within iteration
+    defer { handle.release(); } // runs at end of *this iteration*, LIFO within iteration
     handle.use();
 } // iteration 1 defer, then iteration 2, etc.
 ```
@@ -110,7 +110,7 @@ Defer inside `if` runs only if the branch was taken:
 ```adesh
 if (needs_lock) {
     mutex.lock();
-    defer mutex.unlock(); // only deferred if branch entered
+    defer { mutex.unlock(); } // only deferred if branch entered
     critical_section();
 }
 ```
@@ -156,7 +156,7 @@ In HIR, this is represented as cleanup edges on the CFG (`src/parsing/hir.rs`); 
 
 ```adesh
 let x = 1;
-defer print(x); // captures x by value/reference per closure_capture rules
+defer { print(x); } // captures x by value/reference per closure_capture rules
 x = 2;
 ```
 
@@ -215,7 +215,7 @@ Example:
 ```adesh
 fn with_resource() {
     let file = open_file("a.txt")?; // owned; Drop will close if not moved
-    defer print("defer: custom cleanup");
+    defer { print("defer: custom cleanup"); }
     // use file
 } // order: print("defer...") -> drop(file) (if not moved) -> pop frame
 ```
@@ -296,7 +296,7 @@ In `async fn`, defers are tied to the async state machine, not the underlying th
 ```adesh
 async fn fetch(url: string): string {
     let conn = await connect(url)?;
-    defer conn.close(); // deferred until async fn completes (Ready or Err), even across awaits
+    defer { conn.close(); } // deferred until async fn completes (Ready or Err), even across awaits
     let data = await conn.get()?;
     return data;
 }
@@ -334,9 +334,9 @@ If a defer body itself throws/panics, the runtime runs remaining defers for that
 ```adesh
 fn copy_file(src: string, dst: string): Result<(), Error> {
     let src_file = open_file(src)?;
-    defer src_file.close();
+    defer { src_file.close(); }
     let dst_file = create_file(dst)?;
-    defer dst_file.close();
+    defer { dst_file.close(); }
     // LIFO: dst_file.close() runs before src_file.close()
     let bytes = src_file.read_all()?;
     dst_file.write(bytes)?;
@@ -401,13 +401,13 @@ fn process_batch(items: [string]): Result<(), Error> {
 ```adesh
 fn logged_operation() {
     print("start");
-    defer print("end");
+    defer { print("end"); }
     try {
-        defer print("try cleanup");
+        defer { print("try cleanup"); }
         risky();
     } catch (e) {
-        defer print("catch cleanup");
-        print(f"handled: {e}");
+        defer { print("catch cleanup"); }
+        print(`handled: ${e}`);
     }
 }
 // Success: start -> risky -> try cleanup -> end

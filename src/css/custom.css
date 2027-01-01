@@ -5030,6 +5030,366 @@ html[data-theme='dark'] .install-cmd__command {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   13. LANDING POLISH
+   Same layout and palette; depth, spacing and alignment refinements.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 997px) {
+  .markdown table.engine-matrix {
+    display: table;
+    width: 100%;
+  }
+}
+
+.engine-matrix th[scope='row'] {
+  font-weight: 500;
+  text-align: left;
+}
+
+.engine-matrix td[data-cell='no'] {
+  color: var(--md-on-surface-variant);
+}
+
+.engine-matrix td[data-cell='wrong'] {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+  font-weight: 600;
+}
+
+.engine-matrix tfoot th,
+.engine-matrix tfoot td {
+  font-weight: 700;
+}
+
+/* The code card is dark in both themes, so the prompt needs a light teal in both. */
+html[data-theme='light'] .demo-output__prompt {
+  color: #4fd8e8;
+}
+
+/* On phones the first code line reaches the corner, so put the button beside the short last lines. */
+@media (max-width: 600px) {
+  .demo-code-copy {
+    top: auto;
+    bottom: 3.5rem;
+  }
+}
+
+/* `.navbar__link` sets its own display, so hide desktop links again on phones. */
+@media (max-width: 996px) {
+  .navbar__items > .navbar__link {
+    display: none;
+  }
+}
+
+.hero-m3 {
+  padding-top: clamp(1.75rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse 46% 60% at 82% 30%, color-mix(in srgb, var(--md-primary) 17%, transparent), transparent 72%),
+    radial-gradient(ellipse 40% 46% at 6% 100%, color-mix(in srgb, var(--md-tertiary) 12%, transparent), transparent 72%),
+    var(--md-surface);
+}
+
+.hero-m3__inner {
+  align-items: center;
+}
+
+.hero-h1 {
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-h1__accent {
+  background: linear-gradient(100deg, var(--grad-a), var(--grad-b) 60%, var(--grad-c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+  text-wrap: balance;
+}
+
+.hero-actions .m3-btn--filled {
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--md-primary) 30%, transparent);
+}
+
+/* One-line command: it scrolls sideways instead of breaking file names. */
+.install-cmd--hero .install-cmd__field {
+  padding-block: 0.3125rem;
+  padding-right: 0.3125rem;
+}
+
+.install-cmd--hero .install-cmd__command {
+  white-space: pre;
+  word-break: normal;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  padding-right: 2rem;
+}
+
+.install-cmd--hero .install-cmd__command::-webkit-scrollbar {
+  display: none;
+}
+
+.install-cmd--hero + .hero-facts {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+/* Demo card */
+.demo-card {
+  border-color: color-mix(in srgb, var(--md-primary) 32%, var(--code-border));
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--md-primary) 6%, transparent),
+    0 32px 80px -24px color-mix(in srgb, var(--md-primary) 38%, transparent),
+    var(--elev-3);
+}
+
+.demo-code-wrap {
+  padding-block: 1.5rem;
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+}
+
+/* Room for the release badge below the last row. */
+.demo-card__footer {
+  padding-bottom: 1.625rem;
+}
+
+/* The release badge sits on the card's lower edge. */
+.hero-float {
+  position: relative;
+  z-index: 1;
+  flex-direction: row;
+  gap: 0.875rem;
+  margin: -0.875rem 1.5rem 0 auto;
+  padding: 0.625rem 1.25rem 0.625rem 0.75rem;
+  box-shadow: var(--elev-4);
+  text-align: left;
+}
+
+.hero-float__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+}
+
+.hero-float__icon .material-symbols-rounded {
+  font-size: 1.375rem;
+}
+
+.hero-float__copy {
+  align-items: flex-start;
+}
+
+.hero-float strong {
+  font-size: 1.125rem;
+}
+
+.install-card {
+  padding: 1.25rem 1.5rem;
+  background: color-mix(in srgb, var(--md-surface-container) 82%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.install-card__note {
+  margin-bottom: 0;
+}
+
+/* Stats */
+.stats-band {
+  background:
+    radial-gradient(ellipse 60% 180% at 50% 0%, color-mix(in srgb, var(--md-primary) 26%, transparent), transparent 70%),
+    var(--md-primary-container);
+}
+
+.stat {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.stat__value {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.stat__label {
+  font-size: var(--type-body-m);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Section headings */
+.section-head {
+  max-width: 860px;
+  margin-bottom: 3.25rem;
+}
+
+.section-title {
+  font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+  text-wrap: balance;
+}
+
+.section-desc {
+  text-wrap: pretty;
+}
+
+/* Cards */
+.feature-card,
+.tool-card,
+.backend-card,
+.roadmap-item {
+  background: linear-gradient(180deg, var(--md-surface-container), var(--md-surface-container-low));
+}
+
+.feature-grid,
+.tooling-grid,
+.backend-grid {
+  gap: 1.25rem;
+}
+
+.feature-card {
+  padding: 1.875rem;
+  border-radius: 20px;
+}
+
+.feature-card__icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1.375rem;
+}
+
+.feature-card:nth-child(n) .feature-card__icon,
+.tool-card__icon {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+}
+
+.feature-card:hover,
+.tool-card:hover,
+.bundled-card:hover {
+  box-shadow: 0 18px 44px -20px color-mix(in srgb, var(--md-primary) 45%, transparent);
+}
+
+.tool-card {
+  padding: 1.625rem;
+  border-radius: 20px;
+}
+
+.tool-card code {
+  padding: 0.375rem 0.75rem;
+}
+
+.backend-card {
+  padding: 1.5rem;
+  border-radius: 20px;
+}
+
+.backend-card__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.backend-card__score {
+  margin-bottom: 0.75rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--type-body-m);
+}
+
+.backend-card__score strong {
+  margin-right: 0.125rem;
+  color: var(--md-on-surface);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.backend-card__meta {
+  margin-top: 0.875rem;
+  font-size: var(--type-body-m);
+  line-height: 1.5;
+}
+
+.version-card {
+  padding: 2rem;
+}
+
+html[data-theme='light'] .feature-card,
+html[data-theme='light'] .tool-card,
+html[data-theme='light'] .backend-card,
+html[data-theme='light'] .roadmap-item,
+html[data-theme='light'] .community-card {
+  background: var(--md-surface-container-lowest);
+}
+
+.feature-card p code {
+  white-space: nowrap;
+}
+
+/* Playground: code was falling back to the body font. */
+.playground-pane--code {
+  font-family: var(--font-mono);
+}
+
+.playground-pane {
+  padding: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.playground-shell {
+  box-shadow: 0 32px 80px -32px color-mix(in srgb, var(--md-primary) 34%, transparent), var(--elev-2);
+}
+
+.community-card__mark {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.cta-card {
+  background:
+    radial-gradient(ellipse 60% 140% at 100% 0%, color-mix(in srgb, var(--md-primary) 38%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 100% at 0% 100%, color-mix(in srgb, var(--md-tertiary) 20%, transparent), transparent 70%),
+    var(--md-primary-container);
+}
+
+@media (max-width: 1080px) {
+  .hero-m3__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-m3 {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .hero-h1 {
+    font-size: clamp(2.6rem, 12vw, 3.4rem);
+  }
+
+  .hero-float {
+    margin-right: 1rem;
+  }
+
+  .feature-card,
+  .tool-card,
+  .backend-card {
+    padding: 1.375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .backend-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

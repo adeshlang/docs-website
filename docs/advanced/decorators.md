@@ -92,9 +92,9 @@ decorator audit_trail(level: string) {
 
     // 3. Runtime Phase: Intercepts function execution
     runtime(call) {
-        print(f"[AUDIT {level}] Entering {call.fn_name} with args: {call.args}");
+        print(`[AUDIT ${level}] Entering ${call.fn_name} with args: ${call.args}`);
         let result = call.proceed();
-        print(f"[AUDIT {level}] {call.fn_name} returned: {result}");
+        print(`[AUDIT ${level}] ${call.fn_name} returned: ${result}`);
         return result;
     }
 }
@@ -105,7 +105,7 @@ decorator audit_trail(level: string) {
 ```adesh
 @audit_trail("CRITICAL")
 fn transfer_funds(from_account: string, to_account: string, amount: f64): bool {
-    print(f"Transferring ${amount} from {from_account} to {to_account}");
+    print(`Transferring ${amount} from ${from_account} to ${to_account}`);
     return true;
 }
 ```
@@ -119,11 +119,11 @@ For standard runtime wrapper use cases, Adesh supports a concise syntax:
 ```adesh
 decorator log_calls(target, meta) {
     return fn(...args) {
-        print(f"Calling {meta.name} with {args.len()} arguments");
+        print(`Calling ${meta.name} with ${args.len()} arguments`);
         let start = time::now_nanos();
         let result = target(...args);
         let elapsed = time::now_nanos() - start;
-        print(f"{meta.name} finished in {elapsed}ns");
+        print(`${meta.name} finished in ${elapsed}ns`);
         return result;
     };
 }

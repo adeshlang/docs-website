@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 
 function Glyph({ children }: { children: string }) {
-  return <span className="install-cmd__glyph" aria-hidden="true">{children}</span>;
+  return (
+    <span className="install-cmd__glyph material-symbols-rounded" aria-hidden="true">
+      {children}
+    </span>
+  );
 }
 
 type OS = 'windows' | 'macos' | 'linux' | 'android';
@@ -25,7 +29,7 @@ const TARGETS: Record<
 > = {
   windows: {
     label: 'Windows',
-    icon: '🪟',
+    icon: 'desktop_windows',
     prompt: 'PS >',
     command: `irm ${BASE}/AdeshLang-0.3.0-x86_64-windows-setup.exe -OutFile adesh-setup.exe; start ./adesh-setup.exe -Wait`,
     downloadUrl: `${BASE}/AdeshLang-0.3.0-x86_64-windows-setup.exe`,
@@ -34,7 +38,7 @@ const TARGETS: Record<
   },
   macos: {
     label: 'macOS',
-    icon: '🍏',
+    icon: 'laptop_mac',
     prompt: '$',
     command: `curl -LO ${BASE}/AdeshLang-0.3.0-aarch64-macos.pkg && sudo installer -pkg AdeshLang-0.3.0-aarch64-macos.pkg -target /`,
     downloadUrl: `${BASE}/AdeshLang-0.3.0-aarch64-macos.pkg`,
@@ -43,7 +47,7 @@ const TARGETS: Record<
   },
   linux: {
     label: 'Linux',
-    icon: '🐧',
+    icon: 'terminal',
     prompt: '$',
     command: `curl -LO ${BASE}/adeshlang_0.3.0_amd64.deb && sudo dpkg -i adeshlang_0.3.0_amd64.deb && sudo apt-get install -f`,
     downloadUrl: `${BASE}/adeshlang_0.3.0_amd64.deb`,
@@ -52,7 +56,7 @@ const TARGETS: Record<
   },
   android: {
     label: 'Android',
-    icon: '📱',
+    icon: 'phone_android',
     prompt: '$',
     command: `curl -LO ${MOBILE_BASE}/AdeshLang-mobile-0.3.0-arm64-v8a.apk && adb install AdeshLang-mobile-0.3.0-arm64-v8a.apk`,
     downloadUrl: `${MOBILE_BASE}/AdeshLang-mobile-0.3.0-arm64-v8a.apk`,

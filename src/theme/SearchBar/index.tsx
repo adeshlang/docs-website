@@ -54,6 +54,20 @@ const POPULAR_QUICK_LINKS = [
     icon: 'download',
   },
   {
+    title: 'What’s New',
+    path: '/docs/whats-new',
+    description: 'What changes in v0.4.0, compared with the current release',
+    category: 'Release',
+    icon: 'new_releases',
+  },
+  {
+    title: 'Limitations',
+    path: '/docs/limitations',
+    description: 'Which features pass on each engine, and what is missing',
+    category: 'Reference',
+    icon: 'rule',
+  },
+  {
     title: 'Type Aliases',
     path: '/docs/language-guide/type-aliases',
     description: 'Zero-cost aliases, structural records, and the type keyword',

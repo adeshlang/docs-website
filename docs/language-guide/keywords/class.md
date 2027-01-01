@@ -18,13 +18,13 @@ class Animal {
     name: string,
 
     pub fn speak() {
-        print(f"{self.name} makes a sound");
+        print(`${self.name} makes a sound`);
     }
 }
 
 class Dog extends Animal {
     pub fn speak() {
-        print(f"{self.name} barks");
+        print(`${self.name} barks`);
     }
 }
 ```

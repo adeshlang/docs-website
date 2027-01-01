@@ -13,6 +13,8 @@ const sidebars: SidebarsConfig = {
   docsSidebar: [
     'intro',
     'install',
+    'whats-new',
+    'limitations',
     {
       type: 'category',
       label: 'Language Guide',
@@ -226,6 +228,7 @@ const sidebars: SidebarsConfig = {
         'compiler/native-toolchain',
         'compiler/adob',
         'compiler/linker',
+        'compiler/targets',
         'compiler/runtime-abi',
         'compiler/runtime',
         'compiler/memory-management',
@@ -241,6 +244,9 @@ const sidebars: SidebarsConfig = {
         'tools/adob-cli',
         'tools/tui-editor',
         'tools/als',
+        'tools/studio',
+        'tools/observatory',
+        'tools/ai',
         'tools/formatting',
         'tools/testing',
         'tools/ffi',

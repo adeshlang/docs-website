@@ -282,7 +282,7 @@ fn find_user(id: string): Option<User> {
 
 let user = find_user("42");
 match user {
-    Option::Some(u) => print(f"found {u.name}"),
+    Option::Some(u) => print(`found ${u.name}`),
     Option::None => print("not found"),
 }
 
@@ -300,8 +300,8 @@ fn parse_int(s: string): Result<i64, string> {
 }
 let res = parse_int("42");
 match res {
-    Result::Ok(n) => print(f"ok {n}"),
-    Result::Err(e) => print(f"err {e}"),
+    Result::Ok(n) => print(`ok ${n}`),
+    Result::Err(e) => print(`err ${e}`),
 }
 let n = parse_int("42")?; // early return Err on failure (see error-handling.md)
 ```
@@ -500,13 +500,13 @@ fn get_user_email(id: string): Option<string> {
     return user.email;          // Option<string>
 }
 fn parse_user_id(s: string): Result<string, string> {
-    let n = parse_int(s).map_err((e) => f"bad id: {e}")?;
+    let n = parse_int(s).map_err((e) => `bad id: ${e}`)?;
     if (n < 0) { return Result::Err("negative id"); }
-    return Result::Ok(f"{n}");
+    return Result::Ok(`${n}`);
 }
 match parse_user_id("42") {
     Result::Ok(id) => print(get_user_email(id).unwrap_or("no email")),
-    Result::Err(e) => print(f"error: {e}"),
+    Result::Err(e) => print(`error: ${e}`),
 }
 ```
 

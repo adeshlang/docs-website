@@ -1,75 +1,52 @@
 ---
 id: benchmarks
-title: Benchmarking Adesh
+title: Benchmarks
 sidebar_label: Benchmarks
-description: How to measure Adesh performance on your own hardware with the built-in benchmark runner.
+description: How native Adesh programs compare with rustc -O, how it was measured, and what the numbers do not say.
 ---
 
-# Benchmarking Adesh
+# Benchmarks
 
-Adesh is an experimental language. Published speedup multipliers and cross-language comparisons are intentionally withheld until the native targets reach a stable release, because results vary by workload, compiler version, and hardware.
+Eight small programs, each written in Adesh and in Rust, built natively and timed on the same machine.
 
-## Benchmark policy
+| Program | Adesh | `rustc -O` | Ratio |
+| --- | --- | --- | --- |
+| Struct update | 4.30 ms | 4.16 ms | 1.03 |
+| Bubble sort | 4.65 ms | 4.42 ms | 1.05 |
+| Matrix product | 3.14 ms | 2.91 ms | 1.08 |
+| String scan | 1.72 ms | 1.56 ms | 1.10 |
+| Function calls | 11.76 ms | 10.17 ms | 1.16 |
+| Binary trees | 6.73 ms | 5.47 ms | 1.23 |
+| N-body | 3.37 ms | 2.41 ms | 1.40 |
+| Array fill and sum | 9.28 ms | 6.50 ms | 1.43 |
 
-- The interpreter is the correctness baseline; every optimized target must match its observable semantics before it is considered complete.
-- No "X× faster than language Y" claims are published while the backends are experimental.
-- Measure on the hardware and toolchain version you plan to deploy, and always report the command you used.
+A ratio of 1.10 means that Adesh took 10% longer.
 
-Use the bundled suites under [`examples/benchmarks/`](https://github.com/adeshlang/adeshlang/tree/main/examples/benchmarks), [`examples/fib/`](https://github.com/adeshlang/adeshlang/tree/main/examples/fib), and [`examples/backends/`](https://github.com/adeshlang/adeshlang/tree/main/examples/backends).
+## How it was measured
 
----
+- Linux x86-64, one shared machine, 27 December 2026
+- `adesh build -O2`, with the runtime from a debug build
+- Median of 25 runs
+- Adesh checks every addition for overflow. `rustc -O` does not
 
-## 1. Writing Custom Microbenchmarks
+The project recorded these numbers in its [native quality guide](https://github.com/adeshlang/adeshlang/blob/main/docs/compiler-and-runtime/NATIVE_QUALITY_GUIDE.md).
 
-Adesh includes a built-in benchmark runner via `@benchmark`:
+## What they do not say
 
-```adesh
-import { adesh_alloc::Arc } from "adesh_alloc";
+- The programs are small and fully typed. Larger programs, and code with many untyped values, will behave differently.
+- They cover Linux x86-64 only.
+- They were measured by the people who make Adesh. Run them yourself before you quote them.
 
-@benchmark
-fn bench_arc_clone_and_drop(b: Bencher) {
-    let data = Arc::new([1, 2, 3, 4, 5, 6, 7, 8]);
-    
-    b.iter(|| {
-        let clone = data.clone();
-        // clone dropped at end of closure scope
-    });
-}
+## Run them yourself
 
-@benchmark
-fn bench_simd_dot_product(b: Bencher) {
-    let a = f32x8::splat(1.5);
-    let b_vec = f32x8::splat(2.5);
-    
-    b.iter(|| {
-        let _ = a.dot(b_vec);
-    });
-}
-```
-
-## 2. Running Benchmarks with the CLI
+You need Rust, Python and a source checkout:
 
 ```bash
-# Run all benchmark suites in the project
-adesh bench
-
-# Filter benchmarks by name
-adesh bench --filter="simd"
-
-# Save benchmark results as JSON for tracking regressions
-adesh bench --save-json=bench_results.json
+python3 examples/perf/native_core/run.py
 ```
 
----
+The programs are in [`examples/perf/native_core`](https://github.com/adeshlang/adeshlang/tree/main/examples/perf/native_core).
 
-## 3. Reproducing Benchmarks
+## Time your own program
 
-All benchmark source code is open source and available under `examples/` and `benches/` in the Adesh repository:
-
-```bash
-# Run complete ecosystem benchmark
-cargo bench --bench ecosystem_benchmarks
-
-# Run real-world zero-GC cache benchmark
-cargo run --release --example zero_gc_cache
-```
+`adesh bench app.adesh` measures a program in the interpreter. To see where the time of a build or run goes, use [Observatory](/docs/tools/observatory). For a native executable, use a tool such as `hyperfine` or `perf` on the finished file.

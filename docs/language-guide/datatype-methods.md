@@ -97,7 +97,7 @@ Functional collection methods (`map`, `filter`, `fold`) are zero-cost abstractio
 
 ```adesh
 // High-level declarative chain
-let evens = nums.filter(fn(x) => x % 2 == 0).map(fn(x) => x * 2);
+let evens = nums.filter((x) => x % 2 == 0).map((x) => x * 2);
 ```
 
 Desugared Compiler IR output:

@@ -25,7 +25,7 @@ async fn fetch_payload(url: string): Result<string, Error> {
 async fn compose(): string {
     let a = await fetch_payload("https://a.example");
     let b = await fetch_payload("https://b.example");
-    return f"{a}+{b}";
+    return `${a}+${b}`;
 }
 ```
 
@@ -343,7 +343,7 @@ Defers in `async fn` are preserved across suspensions in the state machine. They
 ```adesh
 async fn guarded_fetch(url: string): string {
     let lock = global_mutex.lock();
-    defer lock.unlock(); // held across await points until async fn completes
+    defer { lock.unlock(); } // held across await points until async fn completes
     let data = await fetch(url);
     return data;
 } // unlock runs after return value is ready, before future resolves

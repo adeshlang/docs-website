@@ -37,25 +37,27 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
 
 const RELEASES_URL = 'https://github.com/adeshlang/adeshlang/releases/latest';
 
-const heroCode = `type Port = u16;
+const heroCode = `fn launch(ship: string, crew: string[]) {
+  for (let t = 3; t > 0; t--) {
+    println(\`\${t}...\`);
+  }
+  println(\`🚀 \${ship} has lift-off!\`);
 
-type Service = {
-  name: string,
-  port: Port,
+  for (name in crew) {
+    println(\`\${name} is in space\`);
+  }
 }
 
-let api: Service = {
-  name: "edge-api",
-  port: 8080,
-};
-
-print("service:", api.name, "→", api.port);`;
+launch("Adesh One", ["Asha", "Ravi"]);`;
 
 const heroOutput = [
-  { text: '$ adesh build run main.adesh', kind: 'prompt' },
-  { text: 'service: edge-api → 8080', kind: 'value' },
-  { text: '[type aliases erased at compile time — zero runtime cost]', kind: 'meta' },
-  { text: '[native pipeline ready: HIR → MIR → ADOB v3 → adeshlink]', kind: 'meta' },
+  { text: '$ adesh run main.adesh', kind: 'prompt' },
+  { text: '3...', kind: 'value' },
+  { text: '2...', kind: 'value' },
+  { text: '1...', kind: 'value' },
+  { text: '🚀 Adesh One has lift-off!', kind: 'value' },
+  { text: 'Asha is in space', kind: 'value' },
+  { text: 'Ravi is in space', kind: 'value' },
 ];
 
 const pipelineStages = [
@@ -113,7 +115,7 @@ print("doubled:", doubled);`,
     output: [
       'original: [10, 20, 30, 40]',
       'doubled: [20, 40, 60, 80]',
-      '[execution time: 0.8 ms]',
+      '[same output interpreted, JIT-compiled and AOT-built]',
     ],
   },
   {
@@ -161,17 +163,18 @@ print("body:", res.text());`,
     id: 'simd',
     label: 'SIMD',
     title: 'Explicit hardware vector acceleration',
-    code: `let v1 = [1.0, 2.0, 3.0, 4.0];
+    code: `import Simd;
+
+let v1 = [1.0, 2.0, 3.0, 4.0];
 let v2 = [10.0, 20.0, 30.0, 40.0];
 
 // Element-wise vector addition
-let result = v1 + v2;
+let result = Simd.add(v1, v2);
 
 print("vector sum:", result);`,
     output: [
-      'vector sum: [11, 22, 33, 44]',
-      '[AVX2 / ARM Neon vector lanes active]',
-      '[no manual intrinsics required]',
+      'vector sum: [11.0, 22.0, 33.0, 44.0]',
+      '[runs on the interpreter and the JIT compiler]',
     ],
   },
   {
@@ -214,7 +217,7 @@ const features = [
   {
     icon: 'grid_view',
     title: 'Hardware SIMD',
-    body: 'Element-wise vector operators, the <code>Simd</code> namespace, and AVX2 / ARM Neon auto-vectorization passes.',
+    body: 'Element-wise vector math through the <code>Simd</code> namespace, plus AVX2 / ARM Neon auto-vectorization passes.',
   },
   {
     icon: 'lan',
@@ -292,13 +295,15 @@ const backends: Array<{
   name: string;
   status: BackendStatus;
   tag: string;
+  /** Passed checks out of 35. See /docs/limitations. */
+  passed: number;
   progress: number;
   meta: string;
 }> = [
-  { name: 'Interpreter', status: 'full', tag: 'Reference', progress: 100, meta: 'Full language semantics & source of truth' },
-  { name: 'JIT Compiler', status: 'partial', tag: 'Maturing', progress: 75, meta: 'Native machine code at runtime' },
-  { name: 'AOT (Native)', status: 'partial', tag: 'Maturing', progress: 80, meta: 'Native compilation without LLVM or external dependencies' },
-  { name: 'WebAssembly', status: 'partial', tag: 'In progress', progress: 50, meta: 'Browser + WASI runtime' },
+  { name: 'Interpreter', status: 'full', tag: 'Reference', passed: 34, progress: 97, meta: 'Full language semantics & source of truth' },
+  { name: 'JIT Compiler', status: 'partial', tag: 'Maturing', passed: 34, progress: 97, meta: 'Native machine code at runtime' },
+  { name: 'AOT (Native)', status: 'partial', tag: 'Maturing', passed: 33, progress: 94, meta: 'Native compilation without LLVM or external dependencies' },
+  { name: 'WebAssembly', status: 'partial', tag: 'In progress', passed: 14, progress: 40, meta: 'Browser + WASI, for a smaller part of the language' },
 ];
 
 const tools = [
@@ -313,14 +318,14 @@ const tools = [
     icon: 'package_2',
     title: 'ADL packages',
     description: 'Deterministic manifests, lockfiles, local packages, and secret-safe fields.',
-    command: 'adesh pkg add HTTP',
+    command: 'adl pkg',
     href: '/docs/tools/adl/adl-overview',
   },
   {
     icon: 'extension',
     title: 'ALS language server',
     description: 'Completion, diagnostics, hover, and go-to-definition for editors.',
-    command: 'als --stdio',
+    command: 'als',
     href: '/docs/tools/als',
   },
   {
@@ -535,7 +540,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title="Adesh Lang — Native-Speed, Memory-Safe Language"
-      description="Adesh is a memory-safe compiled systems language. One source file in, a standalone native binary out — no runtime, no garbage collector, no external toolchain."
+      description="Adesh is a memory-safe compiled systems language. One source file in, a standalone native binary out — no garbage collector, no LLVM, no external toolchain."
     >
       <Head>
         <link rel="canonical" href={`${SITE_URL}/`} />
@@ -557,19 +562,6 @@ export default function Home(): JSX.Element {
         <header className="hero-m3">
           <div className="hero-m3__inner">
             <div className="hero-m3__copy">
-              <div className="hero-brand">
-                <img
-                  src="/img/logo.svg"
-                  alt="Adesh Lang logo"
-                  className="hero-brand__logo"
-                  width={44}
-                  height={44}
-                  loading="eager"
-                  decoding="async"
-                />
-                <span className="hero-brand__name">Adesh Lang</span>
-              </div>
-
               <div className="hero-chips">
                 <span className="m3-chip m3-chip--primary">
                   <Icon name="science" />
@@ -592,7 +584,7 @@ export default function Home(): JSX.Element {
 
               <p className="hero-lead">
                 Adesh compiles a single source file straight into a standalone native binary — no
-                runtime, no garbage collector, no external toolchain. Memory safety is proven at
+                garbage collector, no LLVM, no external toolchain. Memory safety is checked at
                 compile time, and the same code runs interpreted, JIT-compiled, or AOT-built.
               </p>
 
@@ -721,7 +713,7 @@ export default function Home(): JSX.Element {
                         [native pipeline: HIR → Machine IR → ADOB v3]
                       </span>
                       <span className="demo-output__line demo-output__accent">
-                        built main.exe · 4,096 bytes · PE32+
+                        built main.exe · PE32+
                       </span>
                       <span className="demo-output__line demo-output__meta">
                         [x86-64 · adeshlink · v0.4.0 preview]
@@ -1006,6 +998,9 @@ export default function Home(): JSX.Element {
                       <span className="backend-card__name">{backend.name}</span>
                       <span className={`backend-card__dot backend-card__dot--${dotModifier}`} />
                     </div>
+                    <div className="backend-card__score">
+                      <strong>{backend.passed}</strong> of 35 features pass
+                    </div>
                     <div className={`backend-card__progress backend-card__progress--${dotModifier}`}>
                       <span style={{ width: `${backend.progress}%` }} />
                     </div>
@@ -1020,16 +1015,13 @@ export default function Home(): JSX.Element {
             <div className="backend-legend">
               <span className="legend-item">
                 <span className="legend-dot legend-dot--full" />
-                Reference / full support
+                Reference
               </span>
               <span className="legend-item">
                 <span className="legend-dot legend-dot--partial" />
                 Partial / in progress
               </span>
-              <span className="legend-item">
-                <span className="legend-dot legend-dot--planned" />
-                Planned
-              </span>
+              <Link to="/docs/limitations">See every test and limitation</Link>
             </div>
           </div>
         </section>
